@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "ai-content-generator-collection",
+    "name": "AI Content Generator API",
+    "description": "Postman collection for the AI Content Generator API System.\nBase URL: http://localhost:5000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["health"]
+        },
+        "description": "Check if the API server is up and running."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"status\": \"OK\",\n  \"message\": \"AI Content Generator API is running 🚀\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Generate Content — AI",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topic\": \"Future of Artificial Intelligence\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/generate-content",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["generate-content"]
+        },
+        "description": "Main endpoint. Send a topic and receive blog, LinkedIn post, and summary."
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"topic\": \"Future of Artificial Intelligence\",\n  \"blog\": \"Full blog article text...\",\n  \"linkedin_post\": \"LinkedIn post with emojis...\",\n  \"summary\": \"3-line summary...\"\n}"
+        },
+        {
+          "name": "Empty Topic Error",
+          "status": "Bad Request",
+          "code": 400,
+          "body": "{\n  \"success\": false,\n  \"error\": \"Topic is required and must be a non-empty string.\"\n}"
+        },
+        {
+          "name": "Server Error",
+          "status": "Internal Server Error",
+          "code": 500,
+          "body": "{\n  \"success\": false,\n  \"error\": \"Gemini API failed after 3 attempts: ...\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Generate Content — Digital Marketing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topic\": \"Digital Marketing Trends 2025\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/generate-content",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["generate-content"]
+        },
+        "description": "Example request with a different topic."
+      },
+      "response": []
+    },
+    {
+      "name": "Generate Content — Empty Topic (Error Test)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topic\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/generate-content",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["generate-content"]
+        },
+        "description": "Test error handling for empty topic input. Should return 400."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}

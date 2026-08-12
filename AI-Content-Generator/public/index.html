@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Content Generator — Generate professional blog articles, LinkedIn posts, and summaries instantly using AI." />
+  <title>AI Content Generator</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  ANIMATED BACKGROUND PARTICLES                             -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bg-particles" aria-hidden="true">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  HEADER                                                    -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Logo + Title -->
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✦</div>
+        <div class="brand-text">
+          <h1 class="brand-title">AI Content Generator</h1>
+          <p class="brand-subtitle">Blog · LinkedIn · Summary — Powered by Gemini AI</p>
+        </div>
+      </div>
+
+      <!-- Dark Mode Toggle -->
+      <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  MAIN CONTENT                                              -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <main class="main-container">
+
+    <!-- ── Input Section ──────────────────────────────────────── -->
+    <section class="input-section glass-card" aria-label="Content generation form">
+      <div class="input-header">
+        <span class="section-badge">✦ Generator</span>
+        <h2 class="input-title">What topic should I write about?</h2>
+        <p class="input-desc">Enter any topic and get a full blog, LinkedIn post, and summary generated instantly.</p>
+      </div>
+
+      <!-- Input Row -->
+      <div class="input-row">
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">💡</span>
+          <input
+            type="text"
+            id="topicInput"
+            class="topic-input"
+            placeholder="e.g. Future of Artificial Intelligence"
+            maxlength="200"
+            autocomplete="off"
+            aria-label="Enter topic"
+          />
+          <span id="charCount" class="char-count">0/200</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button id="generateBtn" class="btn btn-primary" aria-label="Generate content">
+            <span class="btn-icon">⚡</span>
+            <span class="btn-text">Generate</span>
+          </button>
+          <button id="clearBtn" class="btn btn-secondary" aria-label="Clear all content" title="Clear all">
+            <span class="btn-icon">🗑</span>
+            <span class="btn-text">Clear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Topic Suggestions -->
+      <div class="suggestions" id="suggestions">
+        <span class="suggestions-label">Try:</span>
+        <button class="suggestion-chip" data-topic="Future of Artificial Intelligence">Future of AI</button>
+        <button class="suggestion-chip" data-topic="Digital Marketing Trends 2025">Digital Marketing</button>
+        <button class="suggestion-chip" data-topic="Climate Change Solutions">Climate Change</button>
+        <button class="suggestion-chip" data-topic="Blockchain in Finance">Blockchain</button>
+        <button class="suggestion-chip" data-topic="Mental Health in the Workplace">Mental Health</button>
+      </div>
+    </section>
+
+    <!-- ── Loading Spinner ────────────────────────────────────── -->
+    <div id="loadingSection" class="loading-section hidden" role="status" aria-live="polite">
+      <div class="spinner-wrapper">
+        <div class="spinner"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <p class="loading-text">Generating your content…</p>
+      <div class="loading-steps">
+        <span id="step1" class="loading-step active">✦ Writing blog article</span>
+        <span id="step2" class="loading-step">✦ Crafting LinkedIn post</span>
+        <span id="step3" class="loading-step">✦ Creating summary</span>
+      </div>
+    </div>
+
+    <!-- ── Error Banner ───────────────────────────────────────── -->
+    <div id="errorBanner" class="error-banner hidden" role="alert" aria-live="assertive">
+      <span class="error-icon">⚠️</span>
+      <span id="errorMessage" class="error-message">Something went wrong. Please try again.</span>
+      <button id="dismissError" class="error-dismiss" aria-label="Dismiss error">✕</button>
+    </div>
+
+    <!-- ── Output Section ─────────────────────────────────────── -->
+    <section id="outputSection" class="output-section hidden" aria-label="Generated content outputs">
+
+      <!-- Export All Button -->
+      <div class="output-topbar">
+        <div class="output-topic-badge">
+          <span class="output-topic-label">Topic:</span>
+          <span id="outputTopicName" class="output-topic-text"></span>
+        </div>
+        <div class="export-buttons">
+          <button id="downloadTxtBtn" class="btn btn-outline" aria-label="Download all content as TXT">
+            <span>📄</span> Download TXT
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-icon">📝</span>
+          <div>
+            <span id="blogWordCount" class="stat-value">0</span>
+            <span class="stat-label">Blog Words</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">💼</span>
+          <div>
+            <span id="linkedinWordCount" class="stat-value">0</span>
+            <span class="stat-label">LinkedIn Words</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">📋</span>
+          <div>
+            <span id="summaryWordCount" class="stat-value">0</span>
+            <span class="stat-label">Summary Words</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Card -->
+      <div class="output-card glass-card" id="blogCard">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">📝</span>
+            <div>
+              <h3 class="card-title">Blog Article</h3>
+              <p class="card-subtitle">Full professional blog post</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-icon-only copy-btn" data-target="blogOutput" aria-label="Copy blog to clipboard" title="Copy">
+              <span class="copy-icon">📋</span>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+        <div id="blogOutput" class="card-content" aria-live="polite"></div>
+      </div>
+
+      <!-- LinkedIn Card -->
+      <div class="output-card glass-card" id="linkedinCard">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">💼</span>
+            <div>
+              <h3 class="card-title">LinkedIn Post</h3>
+              <p class="card-subtitle">Ready to post on LinkedIn</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-icon-only copy-btn" data-target="linkedinOutput" aria-label="Copy LinkedIn post to clipboard" title="Copy">
+              <span class="copy-icon">📋</span>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+        <div id="linkedinOutput" class="card-content" aria-live="polite"></div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="output-card glass-card" id="summaryCard">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">📋</span>
+            <div>
+              <h3 class="card-title">Summary</h3>
+              <p class="card-subtitle">3-line concise overview</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-icon-only copy-btn" data-target="summaryOutput" aria-label="Copy summary to clipboard" title="Copy">
+              <span class="copy-icon">📋</span>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+        <div id="summaryOutput" class="card-content" aria-live="polite"></div>
+      </div>
+
+    </section>
+
+    <!-- ── History Section ────────────────────────────────────── -->
+    <section class="history-section" id="historySection" aria-label="Recent generation history">
+      <div class="history-header">
+        <h3 class="history-title">📂 Recent History</h3>
+        <button id="clearHistoryBtn" class="btn-link" aria-label="Clear all history">Clear all</button>
+      </div>
+      <div id="historyList" class="history-list" aria-live="polite">
+        <p class="history-empty">No history yet. Generate some content to get started!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  FOOTER                                                    -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <p>Built with ✦ using <strong>Node.js</strong> + <strong>Express</strong> + <strong>Gemini AI</strong></p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
