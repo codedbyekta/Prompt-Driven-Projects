@@ -143,9 +143,9 @@ cp .env.example .env
 
 Edit `.env`:
 ```ini
-GEMINI_API_KEY=your_actual_gemini_api_key_here
-GEMINI_LLM_MODEL=gemini-2.5-flash
-GEMINI_EMBEDDING_MODEL=text-embedding-004
+GEMINI_API_KEY=AIzaSyBz-drFfn2upfnDxJECDB-K-FZPsBqs_ro
+GEMINI_LLM_MODEL=gemini-3.6-flash
+GEMINI_EMBEDDING_MODEL=gemini-embedding-2
 ```
 
 ### 4. Run the Streamlit Application
