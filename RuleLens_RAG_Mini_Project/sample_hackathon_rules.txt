@@ -1,0 +1,44 @@
+================================================================================
+RULELENS SAMPLE DOCUMENT: GLOBAL AI & TECH HACKATHON 2026 OFFICIAL RULEBOOK
+Notice: This is a fictional sample rulebook for demonstration purposes.
+================================================================================
+
+SECTION 1: PARTICIPATION AND TEAM ELIGIBILITY
+1.1 Team Size: Teams must consist of minimum 1 and maximum 4 participants. No participant may belong to more than one team.
+1.2 Student & Professional Status: The competition is open to high school students, university students, and working professionals worldwide. Participants under 18 years of age must provide parent/guardian consent.
+1.3 Registration: All team members must register on the official hackathon portal prior to the kickoff event. Registration closes on October 10, 2026, at 11:59 PM EST.
+
+SECTION 2: PROJECT ELIGIBILITY AND PRE-EXISTING CODE
+2.1 Original Work: All projects submitted must be created during the official 48-hour hackathon period (October 15 to October 17, 2026).
+2.2 Pre-existing Code Policy: Submitting projects that were fully or substantially built prior to the hackathon kickoff is strictly prohibited. However, participants are permitted to use standard open-source starter templates, boilerplate code, and public libraries provided they are explicitly listed in the submission README.
+2.3 Proprietary Code: Participants may NOT use proprietary or confidential corporate code that is not publicly accessible.
+
+SECTION 3: ALLOWED TECHNOLOGIES, APIS, AND AI TOOLS
+3.1 External APIs and Cloud Services: Participants are encouraged to use public and commercial APIs, third-party cloud services, and pre-trained machine learning models. However, all external APIs and services used MUST be clearly disclosed in the project submission form.
+3.2 Open-Source Libraries: Any open-source software, library, framework, or package with an OSI-approved license (such as MIT, Apache 2.0, BSD) may be used without restriction.
+3.3 Generative AI & Copilot Tools: AI coding tools, LLMs (e.g., Gemini, ChatGPT, Claude), and code autocompletion tools (e.g., GitHub Copilot) are allowed for assistance. However, all AI-generated code or assets must be reviewed and disclosed in the project's AI Usage section during submission.
+
+SECTION 4: SUBMISSION REQUIREMENTS AND DEADLINES
+4.1 Hard Deadline: All final submissions—including public repository links, 3-minute demonstration videos, and project documentation—must be submitted before October 17, 2026, at 5:00 PM EST.
+4.2 Late Submissions: Submissions made within a 15-minute grace period (up to 5:15 PM EST) will incur a 10% total score penalty. Any submission received after 5:15 PM EST will be automatically rejected and disqualified.
+4.3 Deliverables: Submissions must include: (a) Link to a public Git repository containing source code, (b) A working live demonstration link or video URL, (c) A written description explaining project architecture and APIs used.
+
+SECTION 5: INTELLECTUAL PROPERTY AND PLAGIARISM
+5.1 IP Ownership: Participants retain 100% full ownership of all intellectual property, trade secrets, software, and original ideas developed during the hackathon. Neither the organizers nor sponsors claim any ownership over submitted projects.
+5.2 Plagiarism & Academic Integrity: Plagiarism, copying another team's work, or submitting uncredited pre-built templates without significant addition will result in immediate team disqualification.
+
+SECTION 6: PRESENTATION AND DEMONSTRATION REQUIREMENTS
+6.1 Finalist Demos: Top 10 finalist teams selected by judges must present a live 5-minute presentation followed by 3 minutes of Q&A with the judging panel.
+6.2 Working Prototype: Demos must showcase a functional working software prototype. Slide decks alone without working software are not eligible for prizes.
+
+SECTION 7: DISQUALIFICATION CRITERIA
+7.1 Grounds for Disqualification: A team will be immediately disqualified for any of the following:
+    - Submitting pre-existing commercial products or work started prior to the event window.
+    - Failing to disclose third-party proprietary code or AI tools.
+    - Engaging in harassment, hate speech, or unfair behavior.
+    - Submitting after the 15-minute grace period deadline.
+    - Misrepresenting team member identity or enrollment status.
+
+================================================================================
+END OF RULEBOOK
+================================================================================
