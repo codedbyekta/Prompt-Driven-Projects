@@ -143,7 +143,7 @@ cp .env.example .env
 
 Edit `.env`:
 ```ini
-GEMINI_API_KEY=AIzaSyBz-drFfn2upfnDxJECDB-K-FZPsBqs_ro
+GEMINI_API_KEY=YOUR_API_KEY
 GEMINI_LLM_MODEL=gemini-3.6-flash
 GEMINI_EMBEDDING_MODEL=gemini-embedding-2
 ```
